@@ -4,32 +4,54 @@ class JobAlertWidget extends HTMLElement {
     this.attachShadow({ mode: 'open' });
   }
 
-  connectedCallback() {
+  async connectedCallback() {
     const title = this.getAttribute('title') || 'Latest Job Alerts';
     const color = this.getAttribute('color') || '#0f766e';
     const limit = parseInt(this.getAttribute('limit') || '5', 10);
+    const feedUrl =
+      this.getAttribute('src-json') ||
+      new URL('./jobs.json', import.meta.url).href;
 
-    // Update this list whenever you have new jobs
-    const jobs = [
-      {
-        role: 'SSC CGL Notification',
-        org: 'Staff Selection Commission',
-        location: 'All India',
-        lastDate: '15 Jan 2027',
-        tag: 'NEW',
-        url: 'https://example.com/ssc-cgl'
-      },
-      {
-        role: 'Junior Engineer (Civil)',
-        org: 'State Public Works Dept',
-        location: 'Karnataka',
-        lastDate: '22 Jan 2027',
-        tag: 'GOVT',
-        url: 'https://example.com/je-civil'
-      },
-     
-    ].slice(0, limit);
+    this.renderShell(title, color, `<div class="status">Loading live job alerts...</div>`);
 
+    try {
+      const bustUrl = `${feedUrl}${feedUrl.includes('?') ? '&' : '?'}t=${Date.now()}`;
+      const res = await fetch(bustUrl, { cache: 'no-store' });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
+      const data = await res.json();
+      const jobs = Array.isArray(data) ? data.slice(0, limit) : [];
+
+      if (jobs.length === 0) {
+        this.renderShell(title, color, `<div class="status">No job alerts available right now.</div>`);
+        return;
+      }
+
+      const itemsHtml = jobs
+        .map(
+          (job) => `
+            <div class="job-item">
+              <div class="top-row">
+                <p class="role">${this.escapeHtml(job.role)}</p>
+                <span class="badge">${this.escapeHtml(job.tag || 'JOB')}</span>
+              </div>
+              <div class="meta">${this.escapeHtml(job.org)} &bull; ${this.escapeHtml(job.location)}</div>
+              <div class="footer-row">
+                <span class="date">Last Date: ${this.escapeHtml(job.lastDate)}</span>
+                <a class="apply-btn" href="${this.escapeAttr(job.url)}" target="_blank" rel="noopener">Apply</a>
+              </div>
+            </div>
+          `
+        )
+        .join('');
+
+      this.renderShell(title, color, `<div class="list">${itemsHtml}</div>`);
+    } catch (err) {
+      this.renderShell(title, color, `<div class="status">Could not load job alerts.</div>`);
+    }
+  }
+
+  renderShell(title, color, bodyHtml) {
     this.shadowRoot.innerHTML = `
       <style>
         :host {
@@ -65,8 +87,10 @@ class JobAlertWidget extends HTMLElement {
           0%, 100% { opacity: 1; }
           50% { opacity: 0.3; }
         }
-        .list {
-          divide-y: 1px solid #f3f4f6;
+        .status {
+          padding: 16px;
+          font-size: 13px;
+          color: #4b5563;
         }
         .job-item {
           padding: 12px 16px;
@@ -127,26 +151,26 @@ class JobAlertWidget extends HTMLElement {
 
       <div class="card">
         <div class="header">
-          <span>${title}</span>
+          <span>${this.escapeHtml(title)}</span>
           <span class="pulse" title="Live updates"></span>
         </div>
-        <div class="list">
-          ${jobs.map(job => `
-            <div class="job-item">
-              <div class="top-row">
-                <p class="role">${job.role}</p>
-                <span class="badge">${job.tag}</span>
-              </div>
-              <div class="meta">${job.org} &bull; ${job.location}</div>
-              <div class="footer-row">
-                <span class="date">Last Date: ${job.lastDate}</span>
-                <a class="apply-btn" href="${job.url}" target="_blank" rel="noopener">Apply</a>
-              </div>
-            </div>
-          `).join('')}
-        </div>
+        ${bodyHtml}
       </div>
     `;
+  }
+
+  escapeHtml(value = '') {
+    return String(value)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  escapeAttr(value = '') {
+    const trimmed = String(value).trim();
+    if (/^https?:\/\//i.test(trimmed)) return this.escapeHtml(trimmed);
+    return '#';
   }
 }
 
