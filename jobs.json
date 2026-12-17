@@ -23,7 +23,8 @@
     "lastDate": "30 Jan 2027",
     "tag": "PRIVATE",
     "url": "https://example.com/frontend-dev"
-  }  {
+  },
+  {
     "role": "SSC CGL Notification",
     "org": "Staff Selection Commission",
     "location": "All India",
@@ -39,7 +40,7 @@
     "lastDate": "30 Jan 2027",
     "tag": "PRIVATE",
     "url": "https://example.com/frontend-dev"
-  }  {
+  } , {
     "role": "SSC CGL Notification",
     "org": "Staff Selection Commission",
     "location": "All India",
@@ -55,7 +56,7 @@
     "lastDate": "30 Jan 2027",
     "tag": "PRIVATE",
     "url": "https://example.com/frontend-dev"
-  }  {
+  } , {
     "role": "SSC CGL Notification",
     "org": "Staff Selection Commission",
     "location": "All India",
@@ -72,7 +73,7 @@
     "tag": "PRIVATE",
     "url": "https://example.com/frontend-dev"
   }
-
+,
   {
     "role": "Frontend Web Developer",
     "org": "TechCorp Solutions",
