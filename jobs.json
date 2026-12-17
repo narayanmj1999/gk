@@ -7,6 +7,71 @@
     "tag": "NEW",
     "url": "https://example.com/ssc-cgl"
   },
+    {
+    "role": "SSC CGL Notification",
+    "org": "Staff Selection Commission",
+    "location": "All India",
+    "lastDate": "15 Jan 2027",
+    "tag": "NEW",
+    "url": "https://example.com/ssc-cgl"
+  },
+
+  {
+    "role": "Frontend Web Developer",
+    "org": "TechCorp Solutions",
+    "location": "Bengaluru / Remote",
+    "lastDate": "30 Jan 2027",
+    "tag": "PRIVATE",
+    "url": "https://example.com/frontend-dev"
+  }  {
+    "role": "SSC CGL Notification",
+    "org": "Staff Selection Commission",
+    "location": "All India",
+    "lastDate": "15 Jan 2027",
+    "tag": "NEW",
+    "url": "https://example.com/ssc-cgl"
+  },
+
+  {
+    "role": "Frontend Web Developer",
+    "org": "TechCorp Solutions",
+    "location": "Bengaluru / Remote",
+    "lastDate": "30 Jan 2027",
+    "tag": "PRIVATE",
+    "url": "https://example.com/frontend-dev"
+  }  {
+    "role": "SSC CGL Notification",
+    "org": "Staff Selection Commission",
+    "location": "All India",
+    "lastDate": "15 Jan 2027",
+    "tag": "NEW",
+    "url": "https://example.com/ssc-cgl"
+  },
+
+  {
+    "role": "Frontend Web Developer",
+    "org": "TechCorp Solutions",
+    "location": "Bengaluru / Remote",
+    "lastDate": "30 Jan 2027",
+    "tag": "PRIVATE",
+    "url": "https://example.com/frontend-dev"
+  }  {
+    "role": "SSC CGL Notification",
+    "org": "Staff Selection Commission",
+    "location": "All India",
+    "lastDate": "15 Jan 2027",
+    "tag": "NEW",
+    "url": "https://example.com/ssc-cgl"
+  },
+
+  {
+    "role": "Frontend Web Developer",
+    "org": "TechCorp Solutions",
+    "location": "Bengaluru / Remote",
+    "lastDate": "30 Jan 2027",
+    "tag": "PRIVATE",
+    "url": "https://example.com/frontend-dev"
+  }
 
   {
     "role": "Frontend Web Developer",
