@@ -27,14 +27,7 @@ class JobAlertWidget extends HTMLElement {
         tag: 'GOVT',
         url: 'https://example.com/je-civil'
       },
-      {
-        role: 'Frontend Web Developer',
-        org: 'TechCorp Solutions',
-        location: 'Bengaluru / Remote',
-        lastDate: '30 Jan 2027',
-        tag: 'PRIVATE',
-        url: 'https://example.com/frontend-dev'
-      }
+     
     ].slice(0, limit);
 
     this.shadowRoot.innerHTML = `
